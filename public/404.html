@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>ORYZA</title>
+    <script>
+      // SPA fallback for GitHub Pages: redirect any unknown path back to
+      // index.html, encoding the original path/query/hash so main.tsx can
+      // restore it. See https://github.com/rafgraph/spa-github-pages
+      var base = '/oryza';
+      var path = location.pathname.slice(base.length);
+      var redirect = base + '/?redirect=' + encodeURIComponent(path + location.search + location.hash);
+      location.replace(redirect);
+    </script>
+  </head>
+  <body></body>
+</html>
