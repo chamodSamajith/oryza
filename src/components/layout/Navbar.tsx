@@ -92,7 +92,20 @@ export const Navbar = () => {
               aria-label="Account"
               className="flex items-center gap-1.5 text-ink/80 transition-colors hover:text-accent"
             >
-              <span className="text-lg">⚬</span>
+              <svg
+                width="19"
+                height="19"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="8" r="4" />
+                <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" />
+              </svg>
               <span className="hidden text-[11px] font-medium tracking-[0.1em] uppercase xl:inline">
                 {currentUser ? `Hi, ${currentUser.name.split(' ')[0]}` : 'Sign In'}
               </span>
