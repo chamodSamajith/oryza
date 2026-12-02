@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { useCategories } from '@/data/categoryRepository'
 import { useCartStore } from '@/store/cartStore'
 import { useWishlistStore } from '@/store/wishlistStore'
+import { useCurrentUser } from '@/data/userRepository'
 import { Logo } from '@/components/layout/Logo'
 import { Badge } from '@/components/common/Badge'
 import { SearchOverlay } from '@/components/layout/SearchOverlay'
@@ -27,6 +28,7 @@ export const Navbar = () => {
   const cartCount = useCartStore((s) => s.count())
   const wishlistCount = useWishlistStore((s) => s.items.length)
   const categories = useCategories()
+  const currentUser = useCurrentUser()
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40)
@@ -85,8 +87,15 @@ export const Navbar = () => {
               ♡
               <Badge count={wishlistCount} />
             </Link>
-            <Link to="/account" aria-label="Account" className="text-lg text-ink/80 transition-colors hover:text-accent">
-              ⚬
+            <Link
+              to="/account"
+              aria-label="Account"
+              className="flex items-center gap-1.5 text-ink/80 transition-colors hover:text-accent"
+            >
+              <span className="text-lg">⚬</span>
+              <span className="hidden text-[11px] font-medium tracking-[0.1em] uppercase xl:inline">
+                {currentUser ? `Hi, ${currentUser.name.split(' ')[0]}` : 'Sign In'}
+              </span>
             </Link>
             <Link to="/cart" aria-label="Cart" className="relative text-lg text-ink/80 transition-colors hover:text-accent">
               🛍
