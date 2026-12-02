@@ -4,12 +4,19 @@ import { formatPrice } from '@/utils/format'
 import { Button } from '@/components/common/Button'
 import { QuantityStepper } from '@/components/common/QuantityStepper'
 import { openWhatsAppCheckout } from '@/utils/whatsapp'
+import { useCurrentUser, recordPurchase } from '@/data/userRepository'
 
 const Cart = () => {
   const items = useCartStore((s) => s.items)
   const updateQuantity = useCartStore((s) => s.updateQuantity)
   const removeItem = useCartStore((s) => s.removeItem)
   const subtotal = useCartStore((s) => s.subtotal())
+  const currentUser = useCurrentUser()
+
+  const handleCheckout = () => {
+    if (currentUser) items.forEach((item) => recordPurchase(item.productId))
+    openWhatsAppCheckout(items)
+  }
 
   if (items.length === 0) {
     return (
@@ -60,7 +67,7 @@ const Cart = () => {
         <span className="text-lg">{formatPrice(subtotal, items[0].currency)}</span>
       </div>
 
-      <Button fullWidth className="mt-6" onClick={() => openWhatsAppCheckout(items)}>
+      <Button fullWidth className="mt-6" onClick={handleCheckout}>
         Checkout via WhatsApp
       </Button>
       <p className="mt-3 text-center text-xs text-muted">

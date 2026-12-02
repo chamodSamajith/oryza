@@ -14,7 +14,14 @@ export const ReviewList = ({ reviews }: { reviews: Review[] }) => {
       {reviews.map((review) => (
         <div key={review.id} className="border-b border-line pb-6">
           <div className="flex items-center justify-between">
-            <p className="text-sm font-medium text-ink">{review.author}</p>
+            <div className="flex items-center gap-2">
+              <p className="text-sm font-medium text-ink">{review.author}</p>
+              {review.userId && (
+                <span className="rounded-sm bg-accent/15 px-1.5 py-0.5 text-[10px] font-medium tracking-wide uppercase text-accent-ink">
+                  Verified Purchase
+                </span>
+              )}
+            </div>
             <span className="text-xs text-muted">{formatDate(review.date)}</span>
           </div>
           <div className="mt-1">

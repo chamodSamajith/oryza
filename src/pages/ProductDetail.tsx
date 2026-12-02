@@ -10,11 +10,13 @@ import { useCartStore } from '@/store/cartStore'
 import { useWishlistStore } from '@/store/wishlistStore'
 import { openWhatsAppCheckout } from '@/utils/whatsapp'
 import type { Size } from '@/types/product'
-import { useReviews, getAverageRating } from '@/data/reviewRepository'
+import { useReviews, getAverageRating, getRatingBreakdown } from '@/data/reviewRepository'
 import { StarRating } from '@/components/product/StarRating'
 import { ReviewList } from '@/components/product/ReviewList'
 import { ReviewForm } from '@/components/product/ReviewForm'
+import { RatingBreakdown } from '@/components/product/RatingBreakdown'
 import { AnimatedHeading } from '@/components/common/AnimatedHeading'
+import { useCurrentUser, recordPurchase } from '@/data/userRepository'
 
 const ProductDetail = () => {
   const { slug } = useParams()
@@ -25,6 +27,8 @@ const ProductDetail = () => {
   )
   const reviews = useReviews(product?.id ?? '')
   const averageRating = useMemo(() => getAverageRating(reviews), [reviews])
+  const ratingBreakdown = useMemo(() => getRatingBreakdown(reviews), [reviews])
+  const currentUser = useCurrentUser()
 
   const [colorName, setColorName] = useState(product?.variants[0]?.color.name ?? '')
   const [size, setSize] = useState<Size | null>(null)
@@ -69,6 +73,7 @@ const ProductDetail = () => {
 
   const handleBuyNow = () => {
     if (!size) return
+    if (currentUser) recordPurchase(product.id)
     openWhatsAppCheckout([buildCartItem()])
   }
 
@@ -169,6 +174,11 @@ const ProductDetail = () => {
         <h2 className="font-display text-xl tracking-wide uppercase text-ink">
           Reviews {reviews.length > 0 && `(${reviews.length})`}
         </h2>
+        {reviews.length > 0 && (
+          <div className="mt-6 max-w-sm">
+            <RatingBreakdown rows={ratingBreakdown} total={reviews.length} />
+          </div>
+        )}
         <div className="mt-6 grid grid-cols-1 gap-12 md:grid-cols-2">
           <ReviewList reviews={reviews} />
           <ReviewForm productId={product.id} />

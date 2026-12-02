@@ -14,7 +14,10 @@ import AdminDashboard from '@/pages/admin/AdminDashboard'
 import AdminProductForm from '@/pages/admin/AdminProductForm'
 import AdminCategoryManager from '@/pages/admin/AdminCategoryManager'
 
-export const router = createBrowserRouter([
+// A factory, not a top-level instance: createBrowserRouter reads window.location
+// immediately, so it must run *after* restoreGithubPagesRedirect() has fixed the
+// URL, not at module-import time (see src/main.tsx).
+export const createRouter = () => createBrowserRouter([
   {
     // Not linked from any nav/footer/sitemap — reachable only by typing the
     // URL directly, and gated behind AdminLayout's passcode screen.

@@ -2,10 +2,11 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { RouterProvider } from 'react-router-dom'
 import './index.css'
-import { router } from '@/router'
+import { createRouter } from '@/router'
 import { restoreGithubPagesRedirect } from '@/utils/githubPagesRedirect'
 
 restoreGithubPagesRedirect()
+const router = createRouter()
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
