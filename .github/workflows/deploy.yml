@@ -25,6 +25,10 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+        env:
+          # Not a real secret — see AdminLogin.tsx's own disclaimer: this is a
+          # casual gate baked into the public JS bundle either way, not auth.
+          VITE_ADMIN_PASSCODE: oryza-dev-2026
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
