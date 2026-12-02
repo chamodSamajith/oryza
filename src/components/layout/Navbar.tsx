@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
-import { Link, useLocation } from 'react-router-dom'
-import { categories } from '@/data/categories'
+import { Link } from 'react-router-dom'
+import { useCategories } from '@/data/categoryRepository'
 import { useCartStore } from '@/store/cartStore'
 import { useWishlistStore } from '@/store/wishlistStore'
 import { Logo } from '@/components/layout/Logo'
@@ -23,13 +23,10 @@ export const Navbar = () => {
   const [openMega, setOpenMega] = useState<string | null>(null)
   const [searchOpen, setSearchOpen] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
-  const location = useLocation()
 
   const cartCount = useCartStore((s) => s.count())
   const wishlistCount = useWishlistStore((s) => s.items.length)
-
-  const isHome = location.pathname === '/'
-  const solid = scrolled || !isHome
+  const categories = useCategories()
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40)
@@ -41,8 +38,8 @@ export const Navbar = () => {
     <>
       <header
         className={cn(
-          'fixed inset-x-0 top-0 z-30 transition-colors duration-300',
-          solid ? 'bg-white text-black shadow-sm' : 'bg-transparent text-white',
+          'fixed inset-x-0 top-0 z-30 border-b border-line bg-canvas/95 text-ink backdrop-blur-sm transition-shadow duration-300',
+          scrolled && 'shadow-lg shadow-black/40',
         )}
         onMouseLeave={() => setOpenMega(null)}
       >
@@ -55,7 +52,7 @@ export const Navbar = () => {
             ☰
           </button>
 
-          <Logo dark={!solid} className="lg:flex-none" />
+          <Logo dark className="lg:flex-none" />
 
           <nav className="hidden lg:flex items-center gap-7">
             {navLinks.map((link) => (
@@ -67,26 +64,31 @@ export const Navbar = () => {
                 <Link
                   to={link.to}
                   onClick={() => setOpenMega(null)}
-                  className="text-[11px] font-medium tracking-[0.15em] uppercase hover:opacity-60"
+                  className="group relative text-[11px] font-medium tracking-[0.15em] uppercase text-ink/80 transition-colors hover:text-ink"
                 >
                   {link.label}
+                  <span className="absolute -bottom-1 left-0 h-px w-0 bg-accent transition-all duration-300 group-hover:w-full" />
                 </Link>
               </div>
             ))}
           </nav>
 
           <div className="flex items-center gap-5">
-            <button aria-label="Search" onClick={() => setSearchOpen(true)} className="cursor-pointer text-lg">
+            <button
+              aria-label="Search"
+              onClick={() => setSearchOpen(true)}
+              className="cursor-pointer text-lg text-ink/80 transition-colors hover:text-accent"
+            >
               ⌕
             </button>
-            <Link to="/wishlist" aria-label="Wishlist" className="relative text-lg">
+            <Link to="/wishlist" aria-label="Wishlist" className="relative text-lg text-ink/80 transition-colors hover:text-accent">
               ♡
               <Badge count={wishlistCount} />
             </Link>
-            <Link to="/account" aria-label="Account" className="text-lg">
+            <Link to="/account" aria-label="Account" className="text-lg text-ink/80 transition-colors hover:text-accent">
               ⚬
             </Link>
-            <Link to="/cart" aria-label="Cart" className="relative text-lg">
+            <Link to="/cart" aria-label="Cart" className="relative text-lg text-ink/80 transition-colors hover:text-accent">
               🛍
               <Badge count={cartCount} />
             </Link>
@@ -95,7 +97,7 @@ export const Navbar = () => {
 
         {openMega && (
           <div
-            className="hidden lg:block border-t border-neutral-200 bg-white text-black"
+            className="hidden lg:block border-t border-line bg-panel text-ink"
             onMouseEnter={() => setOpenMega(openMega)}
           >
             <div className="mx-auto max-w-[1600px] px-10 py-8">
@@ -104,7 +106,7 @@ export const Navbar = () => {
                   .filter((c) => c.gender === openMega)
                   .map((c) => (
                     <div key={c.gender}>
-                      <p className="mb-4 text-[11px] font-medium tracking-[0.15em] uppercase text-neutral-400">
+                      <p className="mb-4 text-[11px] font-medium tracking-[0.15em] uppercase text-muted">
                         {c.label}
                       </p>
                       <ul className="space-y-3">
@@ -113,7 +115,7 @@ export const Navbar = () => {
                             <Link
                               to={`/${c.gender}/${sub.slug}`}
                               onClick={() => setOpenMega(null)}
-                              className="text-sm hover:underline"
+                              className="text-sm text-ink/80 hover:text-accent"
                             >
                               {sub.label}
                             </Link>

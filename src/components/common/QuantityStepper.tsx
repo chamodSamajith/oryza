@@ -6,10 +6,10 @@ interface QuantityStepperProps {
 }
 
 export const QuantityStepper = ({ value, onChange, min = 1, max = 10 }: QuantityStepperProps) => (
-  <div className="flex items-center border border-neutral-300">
+  <div className="flex items-center border border-line text-ink">
     <button
       type="button"
-      className="h-10 w-10 cursor-pointer text-lg disabled:opacity-30"
+      className="h-10 w-10 cursor-pointer text-lg hover:text-accent disabled:opacity-30"
       disabled={value <= min}
       onClick={() => onChange(Math.max(min, value - 1))}
       aria-label="Decrease quantity"
@@ -19,7 +19,7 @@ export const QuantityStepper = ({ value, onChange, min = 1, max = 10 }: Quantity
     <span className="w-8 text-center text-sm">{value}</span>
     <button
       type="button"
-      className="h-10 w-10 cursor-pointer text-lg disabled:opacity-30"
+      className="h-10 w-10 cursor-pointer text-lg hover:text-accent disabled:opacity-30"
       disabled={value >= max}
       onClick={() => onChange(Math.min(max, value + 1))}
       aria-label="Increase quantity"

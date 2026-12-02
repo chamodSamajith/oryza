@@ -1,11 +1,12 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
-import { products } from '@/data/products'
+import { useAllProducts } from '@/data/productRepository'
 import { formatPrice } from '@/utils/format'
 
 export const SearchOverlay = ({ open, onClose }: { open: boolean; onClose: () => void }) => {
   const [query, setQuery] = useState('')
+  const products = useAllProducts()
 
   const results = useMemo(() => {
     if (!query.trim()) return []
@@ -13,13 +14,13 @@ export const SearchOverlay = ({ open, onClose }: { open: boolean; onClose: () =>
     return products.filter(
       (p) => p.name.toLowerCase().includes(q) || p.subcategory.toLowerCase().includes(q),
     )
-  }, [query])
+  }, [query, products])
 
   return (
     <AnimatePresence>
       {open && (
         <motion.div
-          className="fixed inset-0 z-50 bg-white"
+          className="fixed inset-0 z-50 bg-canvas text-ink"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -31,9 +32,9 @@ export const SearchOverlay = ({ open, onClose }: { open: boolean; onClose: () =>
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search products..."
-                className="w-full border-b border-black py-3 text-xl outline-none placeholder:text-neutral-400"
+                className="w-full border-b border-line bg-transparent py-3 text-xl text-ink outline-none placeholder:text-muted"
               />
-              <button onClick={onClose} className="ml-4 cursor-pointer text-2xl" aria-label="Close search">
+              <button onClick={onClose} className="ml-4 cursor-pointer text-2xl text-muted hover:text-ink" aria-label="Close search">
                 &times;
               </button>
             </div>
@@ -49,12 +50,12 @@ export const SearchOverlay = ({ open, onClose }: { open: boolean; onClose: () =>
                   <img src={p.variants[0].images[0]} alt={p.name} className="h-16 w-14 object-cover" />
                   <div>
                     <p className="text-sm">{p.name}</p>
-                    <p className="text-xs text-neutral-500">{formatPrice(p.price, p.currency)}</p>
+                    <p className="text-xs text-muted">{formatPrice(p.price, p.currency)}</p>
                   </div>
                 </Link>
               ))}
               {query.trim() && results.length === 0 && (
-                <p className="text-sm text-neutral-500">No results for &ldquo;{query}&rdquo;</p>
+                <p className="text-sm text-muted">No results for &ldquo;{query}&rdquo;</p>
               )}
             </div>
           </div>

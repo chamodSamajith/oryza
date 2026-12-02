@@ -7,10 +7,10 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 const variants: Record<NonNullable<ButtonProps['variant']>, string> = {
-  primary: 'bg-black text-white hover:bg-neutral-800',
-  secondary: 'bg-white text-black border border-black hover:bg-black hover:text-white',
-  outline: 'bg-transparent text-black border border-neutral-300 hover:border-black',
-  ghost: 'bg-transparent text-black hover:bg-neutral-100',
+  primary: 'bg-accent text-ink hover:brightness-110',
+  secondary: 'bg-transparent text-ink border border-line hover:border-accent hover:text-accent',
+  outline: 'bg-transparent text-muted border border-line hover:border-ink hover:text-ink',
+  ghost: 'bg-transparent text-ink hover:bg-panel-2',
 }
 
 export const Button = ({ variant = 'primary', fullWidth, className, ...props }: ButtonProps) => (

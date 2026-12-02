@@ -17,11 +17,11 @@ export const SizeSelector = ({ available, selected, onSelect }: SizeSelectorProp
   return (
     <div>
       <div className="mb-2 flex items-center justify-between">
-        <span className="text-xs font-medium tracking-[0.1em] uppercase text-neutral-500">Size</span>
+        <span className="text-xs font-medium tracking-[0.1em] uppercase text-muted">Size</span>
         <button
           type="button"
           onClick={() => setGuideOpen(true)}
-          className="cursor-pointer text-xs underline underline-offset-2"
+          className="cursor-pointer text-xs text-ink/80 underline underline-offset-2 hover:text-accent"
         >
           Size Guide
         </button>
@@ -36,9 +36,9 @@ export const SizeSelector = ({ available, selected, onSelect }: SizeSelectorProp
               disabled={disabled}
               onClick={() => onSelect(size)}
               className={cn(
-                'h-10 min-w-10 cursor-pointer border px-3 text-xs',
-                selected === size ? 'border-black bg-black text-white' : 'border-neutral-300',
-                disabled && 'cursor-not-allowed border-neutral-100 text-neutral-300 line-through',
+                'h-10 min-w-10 cursor-pointer border px-3 text-xs text-ink',
+                selected === size ? 'border-accent bg-accent text-ink' : 'border-line',
+                disabled && 'cursor-not-allowed border-line/40 text-muted/50 line-through',
               )}
             >
               {size}

@@ -11,10 +11,10 @@ const rows = [
 
 export const SizeGuideModal = ({ open, onClose }: { open: boolean; onClose: () => void }) => (
   <Modal open={open} onClose={onClose} title="Size Guide">
-    <p className="mb-4 text-xs text-neutral-500">All measurements in inches.</p>
+    <p className="mb-4 text-xs text-muted">All measurements in inches.</p>
     <table className="w-full text-left text-sm">
       <thead>
-        <tr className="border-b border-neutral-200 text-xs uppercase text-neutral-400">
+        <tr className="border-b border-line text-xs uppercase text-muted">
           <th className="py-2">Size</th>
           <th className="py-2">Chest</th>
           <th className="py-2">Waist</th>
@@ -23,7 +23,7 @@ export const SizeGuideModal = ({ open, onClose }: { open: boolean; onClose: () =
       </thead>
       <tbody>
         {rows.map((r) => (
-          <tr key={r.size} className="border-b border-neutral-100">
+          <tr key={r.size} className="border-b border-line/50">
             <td className="py-2 font-medium">{r.size}</td>
             <td className="py-2">{r.chest}</td>
             <td className="py-2">{r.waist}</td>

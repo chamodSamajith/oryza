@@ -5,7 +5,7 @@ export const Badge = ({ count, className }: { count: number; className?: string 
   return (
     <span
       className={cn(
-        'absolute -top-1.5 -right-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-black text-[10px] font-medium text-white',
+        'absolute -top-1.5 -right-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-accent text-[10px] font-medium text-ink',
         className,
       )}
     >

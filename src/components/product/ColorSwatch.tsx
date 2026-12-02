@@ -17,8 +17,8 @@ export const ColorSwatch = ({ colors, selected, onSelect }: ColorSwatchProps) =>
         aria-label={c.name}
         title={c.name}
         className={cn(
-          'h-7 w-7 cursor-pointer rounded-full border border-neutral-300 ring-offset-2 transition-shadow',
-          selected === c.name && 'ring-2 ring-black',
+          'h-7 w-7 cursor-pointer rounded-full border border-line ring-offset-2 ring-offset-canvas transition-shadow',
+          selected === c.name && 'ring-2 ring-accent',
         )}
         style={{ backgroundColor: c.hex }}
       />

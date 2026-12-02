@@ -4,6 +4,17 @@
 @theme {
   --font-display: 'Oswald', sans-serif;
   --font-body: 'Jost', sans-serif;
+
+  /* ORYZA v2 dark theme tokens */
+  --color-canvas: #0c0b0a;
+  --color-panel: #17140f;
+  --color-panel-2: #221e18;
+  --color-ink: #f4efe4;
+  --color-muted: #a59a8a;
+  --color-line: #2e2a23;
+  --color-accent: #9c3a46;
+  --color-accent-ink: #c4555f;
+  --color-gold: #c9a35d;
 }
 
 * {
@@ -16,17 +27,21 @@ body,
   min-height: 100%;
 }
 
+html {
+  color-scheme: dark;
+}
+
 body {
   margin: 0;
   font-family: var(--font-body);
-  background: #fff;
-  color: #0a0a0a;
+  background: var(--color-canvas);
+  color: var(--color-ink);
   -webkit-font-smoothing: antialiased;
 }
 
 ::selection {
-  background: #0a0a0a;
-  color: #fff;
+  background: var(--color-accent);
+  color: var(--color-ink);
 }
 
 /* hide scrollbar for horizontal product rails */

@@ -4,6 +4,8 @@ export type ProductTag = 'new-arrival' | 'best-seller'
 
 export type Gender = 'women' | 'men'
 
+export type ProductStyle = 'casual' | 'party' | 'formal' | 'beach' | 'everyday'
+
 export interface ProductColor {
   name: string
   hex: string
@@ -23,6 +25,7 @@ export interface Product {
   currency: string
   gender: Gender
   subcategory: string
+  style?: ProductStyle
   tags: ProductTag[]
   variants: ProductVariant[]
   description: string

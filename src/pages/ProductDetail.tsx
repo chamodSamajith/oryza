@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { useParams, Link } from 'react-router-dom'
-import { getProductBySlug } from '@/data/products'
+import { useAllProducts, getProductBySlug } from '@/data/productRepository'
 import { formatPrice } from '@/utils/format'
 import { ColorSwatch } from '@/components/product/ColorSwatch'
 import { SizeSelector } from '@/components/product/SizeSelector'
@@ -10,10 +10,21 @@ import { useCartStore } from '@/store/cartStore'
 import { useWishlistStore } from '@/store/wishlistStore'
 import { openWhatsAppCheckout } from '@/utils/whatsapp'
 import type { Size } from '@/types/product'
+import { useReviews, getAverageRating } from '@/data/reviewRepository'
+import { StarRating } from '@/components/product/StarRating'
+import { ReviewList } from '@/components/product/ReviewList'
+import { ReviewForm } from '@/components/product/ReviewForm'
+import { AnimatedHeading } from '@/components/common/AnimatedHeading'
 
 const ProductDetail = () => {
   const { slug } = useParams()
-  const product = slug ? getProductBySlug(slug) : undefined
+  const allProducts = useAllProducts()
+  const product = useMemo(
+    () => (slug ? getProductBySlug(allProducts, slug) : undefined),
+    [allProducts, slug],
+  )
+  const reviews = useReviews(product?.id ?? '')
+  const averageRating = useMemo(() => getAverageRating(reviews), [reviews])
 
   const [colorName, setColorName] = useState(product?.variants[0]?.color.name ?? '')
   const [size, setSize] = useState<Size | null>(null)
@@ -31,9 +42,9 @@ const ProductDetail = () => {
 
   if (!product || !variant) {
     return (
-      <div className="mx-auto max-w-[1600px] px-5 py-32 text-center">
+      <div className="mx-auto max-w-[1600px] px-5 py-32 text-center text-ink">
         <p>Product not found.</p>
-        <Link to="/" className="underline">
+        <Link to="/" className="underline hover:text-accent">
           Back home
         </Link>
       </div>
@@ -65,7 +76,7 @@ const ProductDetail = () => {
     <div className="mx-auto max-w-[1600px] px-5 py-28 lg:px-10">
       <div className="grid grid-cols-1 gap-10 lg:grid-cols-2 lg:gap-16">
         <div>
-          <div className="aspect-[3/4] w-full overflow-hidden bg-neutral-100">
+          <div className="aspect-[3/4] w-full overflow-hidden bg-panel">
             <img
               src={variant.images[activeImage]}
               alt={product.name}
@@ -78,7 +89,7 @@ const ProductDetail = () => {
                 key={img}
                 onClick={() => setActiveImage(i)}
                 className={`h-20 w-16 cursor-pointer overflow-hidden border ${
-                  activeImage === i ? 'border-black' : 'border-transparent'
+                  activeImage === i ? 'border-accent' : 'border-transparent'
                 }`}
               >
                 <img src={img} alt="" className="h-full w-full object-cover" />
@@ -88,13 +99,23 @@ const ProductDetail = () => {
         </div>
 
         <div className="lg:pt-4">
-          <h1 className="font-display text-2xl tracking-wide uppercase">{product.name}</h1>
-          <p className="mt-2 text-lg">{formatPrice(product.price, product.currency)}</p>
-          <p className="mt-6 text-sm leading-relaxed text-neutral-600">{product.description}</p>
+          <AnimatedHeading as="h1" className="font-display text-2xl tracking-wide uppercase text-ink">
+            {product.name}
+          </AnimatedHeading>
+          <div className="mt-2 flex items-center gap-2">
+            <StarRating value={averageRating} />
+            <a href="#reviews" className="text-xs text-muted hover:text-accent">
+              {reviews.length > 0
+                ? `${averageRating.toFixed(1)} (${reviews.length} review${reviews.length === 1 ? '' : 's'})`
+                : 'No reviews yet'}
+            </a>
+          </div>
+          <p className="mt-2 text-lg text-ink">{formatPrice(product.price, product.currency)}</p>
+          <p className="mt-6 text-sm leading-relaxed text-muted">{product.description}</p>
 
           <div className="mt-8">
-            <p className="mb-2 text-xs font-medium tracking-[0.1em] uppercase text-neutral-500">
-              Colour: <span className="text-black">{colorName}</span>
+            <p className="mb-2 text-xs font-medium tracking-[0.1em] uppercase text-muted">
+              Colour: <span className="text-ink">{colorName}</span>
             </p>
             <ColorSwatch
               colors={product.variants.map((v) => v.color)}
@@ -109,11 +130,11 @@ const ProductDetail = () => {
 
           <div className="mt-8">
             <SizeSelector available={variant.sizes} selected={size} onSelect={setSize} />
-            {!size && <p className="mt-2 text-xs text-neutral-400">Please select a size.</p>}
+            {!size && <p className="mt-2 text-xs text-muted">Please select a size.</p>}
           </div>
 
           <div className="mt-8 flex items-center gap-4">
-            <span className="text-xs font-medium tracking-[0.1em] uppercase text-neutral-500">Qty</span>
+            <span className="text-xs font-medium tracking-[0.1em] uppercase text-muted">Qty</span>
             <QuantityStepper value={quantity} onChange={setQuantity} />
           </div>
 
@@ -136,11 +157,21 @@ const ProductDetail = () => {
                   slug: product.slug,
                 })
               }
-              className="flex w-full cursor-pointer items-center justify-center gap-2 py-3 text-xs font-medium tracking-[0.15em] uppercase"
+              className="flex w-full cursor-pointer items-center justify-center gap-2 py-3 text-xs font-medium tracking-[0.15em] uppercase text-ink/80 hover:text-accent"
             >
               <span>{isWishlisted ? '♥' : '♡'}</span> Add to Wishlist
             </button>
           </div>
+        </div>
+      </div>
+
+      <div id="reviews" className="mx-auto mt-24 max-w-3xl scroll-mt-28">
+        <h2 className="font-display text-xl tracking-wide uppercase text-ink">
+          Reviews {reviews.length > 0 && `(${reviews.length})`}
+        </h2>
+        <div className="mt-6 grid grid-cols-1 gap-12 md:grid-cols-2">
+          <ReviewList reviews={reviews} />
+          <ReviewForm productId={product.id} />
         </div>
       </div>
     </div>

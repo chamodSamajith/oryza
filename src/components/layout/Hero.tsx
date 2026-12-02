@@ -16,20 +16,20 @@ export const Hero = () => (
       loop
       playsInline
     />
-    <div className="absolute inset-0 bg-black/30" />
+    <div className="absolute inset-0 bg-gradient-to-t from-canvas via-black/30 to-black/50" />
 
     <div className="relative z-10 flex h-full flex-col items-center justify-center px-6 text-center text-white">
       <img src={logoFull} alt="ORYZA — Clothing Beyond the Ordinary" className="w-[280px] sm:w-[380px]" />
       <div className="mt-10 flex gap-4">
         <Link
           to="/women"
-          className="border border-white px-8 py-3 text-xs font-medium tracking-[0.15em] uppercase hover:bg-white hover:text-black"
+          className="border border-white px-8 py-3 text-xs font-medium tracking-[0.15em] uppercase transition-colors duration-300 hover:border-accent hover:bg-accent"
         >
           Shop Women
         </Link>
         <Link
           to="/men"
-          className="border border-white px-8 py-3 text-xs font-medium tracking-[0.15em] uppercase hover:bg-white hover:text-black"
+          className="border border-white px-8 py-3 text-xs font-medium tracking-[0.15em] uppercase transition-colors duration-300 hover:border-accent hover:bg-accent"
         >
           Shop Men
         </Link>

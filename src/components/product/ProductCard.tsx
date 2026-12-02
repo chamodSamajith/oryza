@@ -11,7 +11,7 @@ export const ProductCard = ({ product }: { product: Product }) => {
 
   return (
     <div className="group relative">
-      <Link to={`/product/${product.slug}`} className="block overflow-hidden bg-neutral-100">
+      <Link to={`/product/${product.slug}`} className="block overflow-hidden bg-panel">
         <img
           src={variant.images[0]}
           alt={product.name}
@@ -33,16 +33,16 @@ export const ProductCard = ({ product }: { product: Product }) => {
           })
         }
         className={cn(
-          'absolute right-3 top-3 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-white/90 text-base',
-          isWishlisted && 'text-black',
+          'absolute right-3 top-3 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-canvas/80 text-base text-ink/70 backdrop-blur-sm',
+          isWishlisted && 'text-accent',
         )}
       >
         {isWishlisted ? '♥' : '♡'}
       </button>
 
       <Link to={`/product/${product.slug}`} className="mt-3 block">
-        <p className="text-sm">{product.name}</p>
-        <p className="mt-1 text-sm text-neutral-500">{formatPrice(product.price, product.currency)}</p>
+        <p className="text-sm text-ink">{product.name}</p>
+        <p className="mt-1 text-sm text-muted">{formatPrice(product.price, product.currency)}</p>
       </Link>
     </div>
   )
